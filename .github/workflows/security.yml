@@ -1,15 +1,32 @@
-# Runs on every push and pull request: installs exactly what the lockfile says,
-# fails if high or critical vulnerabilities exist, and runs the unit tests.
+# Mandatory security audit: every 12 hours, and on every push and pull request,
+# so each change of package.json or package-lock.json is checked.
+# Installs exactly what the lockfile says and fails on high or critical vulnerabilities.
+# Do not suppress findings here: update the package, or record an exception with an owner and an end date.
 name: security
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # 05:41 and 17:41 UTC.
+    - cron: '41 5,17 * * *'
+
+permissions:
+  contents: read
+
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: npm ci
-      - run: npm audit --audit-level=high
-      - run: npx vitest run
+      - name: Security audit
+        run: npm audit --audit-level=high
+      # Also runs after a failed audit. The job still fails.
+      - name: Unit tests
+        if: ${{ !cancelled() }}
+        run: npx vitest run
