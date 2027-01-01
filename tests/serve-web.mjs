@@ -21,8 +21,9 @@ http.createServer(async (req, res) => {
     let stat = await fs.stat(file).catch(() => null);
     if (stat?.isDirectory()) { file = path.join(file, 'index.html'); stat = await fs.stat(file).catch(() => null); }
     if (!stat) {
-      // Expo routes that have no file: serve index.html so the client router handles them (like _redirects on Netlify).
-      file = path.join(root, 'index.html');
+      // Expo routes that have no file: serve app.html so the client router handles them (like _redirects on Netlify).
+      // index.html is the landing page, so serving that here would show the landing page inside its own phone mockup.
+      file = path.join(root, 'app.html');
     }
     const type = types[path.extname(file)] || 'application/octet-stream';
     const headers = { 'Content-Type': type, Vary: 'Accept-Encoding' };

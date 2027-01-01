@@ -26,14 +26,15 @@
   .btn.alt { background:var(--surface); color:var(--ink); border:1px solid var(--border); }
   .note { color:var(--sub); font-size:13px; margin-top:20px; }
   .phone { justify-self:center; height:min(832px, calc(100vh - 96px)); aspect-ratio: 414 / 880; max-width:100%; border-radius:48px; background:#111; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
-  .screen { width:100%; height:100%; border-radius:32px; overflow:hidden; background:#F7F8F7; }
-  iframe { width:calc(100% + 2px); height:calc(100% + 2px); margin:0 -2px -2px 0; border:0; display:block; }
+  .screen { position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:#F7F8F7; }
+  /* demo.js sets --s: the app is laid out at a real device width, then scaled to fit the mockup. */
+  iframe { position:absolute; top:0; left:0; width:calc(100% / var(--s, 1)); height:calc(100% / var(--s, 1)); transform:scale(var(--s, 1)); transform-origin:0 0; border:0; display:block; }
   .phone { position:relative; transition: all .45s cubic-bezier(.4,0,.2,1); }
-  .island { position:absolute; top:26px; left:50%; transform:translateX(-50%); width:124px; height:36px; border-radius:20px; background:#000; z-index:5; pointer-events:none; }
+  .island { position:absolute; top:calc(18px + 9px * var(--s, 1)); left:50%; transform:translateX(-50%) scale(var(--s, 1)); transform-origin:top center; width:124px; height:36px; border-radius:20px; background:#000; z-index:5; pointer-events:none; }
   .phone.tablet .island { display:none; }
-  .status { position:absolute; top:0; left:0; right:0; height:54px; padding:0 34px 0 42px; display:flex; align-items:center; justify-content:space-between; color:#000; font-weight:600; font-size:16px; z-index:4; pointer-events:none; }
+  .status { --bezel:18px; position:absolute; top:var(--bezel); left:var(--bezel); width:calc((100% - 2 * var(--bezel)) / var(--s, 1)); height:54px; transform:scale(var(--s, 1)); transform-origin:0 0; padding:0 26px; display:flex; align-items:center; justify-content:space-between; color:#000; font-weight:600; font-size:16px; z-index:4; pointer-events:none; }
   .status .icons { display:flex; align-items:center; gap:6px; }
-  .phone.tablet .status { padding:0 26px; }
+  .phone.tablet .status { --bezel:14px; }
   @media (prefers-reduced-motion: reduce) { .phone { transition: none; } }
   .phone.tablet { aspect-ratio: 834 / 1194; height: min(calc(100vh - 96px), 872px); border-radius:36px; padding:14px; }
   .phone.tablet .screen { border-radius:22px; }
