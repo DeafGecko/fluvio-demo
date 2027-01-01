@@ -19,3 +19,17 @@
     }
     tick(); setInterval(tick, 30000);
   })();
+  (function () {
+    // The mockup shrinks with the window. Keep the app at a real device width and scale it down,
+    // so text wraps like it does on a device instead of being squeezed.
+    var DEVICE_WIDTH = { phone: 393, tablet: 744 };
+    var phone = document.querySelector('.phone');
+    var screen = document.querySelector('.screen');
+    function fit() {
+      var device = phone.classList.contains('tablet') ? DEVICE_WIDTH.tablet : DEVICE_WIDTH.phone;
+      phone.style.setProperty('--s', String(Math.min(1, screen.clientWidth / device)));
+    }
+    fit();
+    new ResizeObserver(fit).observe(screen);
+    new MutationObserver(fit).observe(phone, { attributes: true, attributeFilter: ['class'] });
+  })();
